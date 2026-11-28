@@ -82,7 +82,7 @@ export default function TimerPage() {
               </label>
               <div className="pomodoro-timer__stepper">
                 <button type="button" data-pomodoro="duration-decrease" aria-label="Decrease focus length by 1 minute">
-                  &minus;
+                  −
                 </button>
                 <span className="pomodoro-timer__duration-value">
                   <input
@@ -99,7 +99,7 @@ export default function TimerPage() {
                   <span>min</span>
                 </span>
                 <button type="button" data-pomodoro="duration-increase" aria-label="Increase focus length by 1 minute">
-                  &plus;
+                  +
                 </button>
               </div>
             </div>
