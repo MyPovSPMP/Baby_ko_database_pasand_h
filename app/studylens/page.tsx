@@ -26,7 +26,7 @@ export default function StudyLensPage() {
       const formData = new FormData();
       formData.append("image", file);
 
-      const res = await fetch("/api/analyze", {
+      const res = await fetch("/api/studylens/analyze", {
         method: "POST",
         body: formData,
       });
@@ -62,7 +62,7 @@ export default function StudyLensPage() {
   }
 
   return (
-    <div className="font-sl-sans flex flex-1 flex-col items-center gap-8 bg-sl-bg px-6 py-10">
+    <div className="font-sl-sans flex flex-1 flex-col items-center gap-8 bg-sl-bg px-6 pt-28 pb-10">
       <div className="flex w-full max-w-sm items-center justify-between">
         <Link
           href="/"
@@ -101,7 +101,7 @@ export default function StudyLensPage() {
             </h1>
             <p className="mt-1 text-sm text-sl-text-muted">
               {demoMode
-                ? "Instant results, no API calls — great for a quick demo."
+                ? "Instant results, no API calls. Great for a quick demo."
                 : "Any subject. We'll find the mistakes and solve the rest."}
             </p>
           </div>

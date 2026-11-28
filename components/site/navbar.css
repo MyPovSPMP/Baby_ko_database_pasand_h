@@ -1,0 +1,68 @@
+.navbar {
+  position: fixed; top: 1rem; left: 0; right: 0; z-index: 100;
+  pointer-events: none;
+}
+.navbar-inner {
+  pointer-events: auto;
+  width: min(100% - 2rem, 960px);
+  margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.5rem 0.6rem 0.5rem 1.1rem;
+  background: var(--nav-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition: box-shadow 0.3s ease;
+}
+.navbar.is-scrolled .navbar-inner { box-shadow: var(--shadow); }
+
+.navbar-brand {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+  color: var(--text);
+}
+.navbar-brand svg { width: 22px; height: 22px; color: var(--accent); }
+
+.navbar-links {
+  display: flex; align-items: center; gap: 0.2rem;
+  list-style: none; margin: 0; padding: 0;
+}
+.navbar-links a {
+  display: block; padding: 0.5rem 0.85rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 500; color: var(--text-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+.navbar-links a:hover { color: var(--text); }
+.navbar-links a[aria-current="page"] { color: var(--text); background: var(--surface-2); }
+
+.navbar-actions { display: flex; align-items: center; gap: 0.4rem; }
+
+.icon-btn {
+  width: 38px; height: 38px; flex: none; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  transition: border-color 0.2s ease;
+}
+.icon-btn:hover { border-color: var(--accent); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+.navbar-toggle { display: none; }
+
+@media (max-width: 860px) {
+  .navbar-toggle { display: grid; }
+  .navbar-links {
+    position: absolute; top: calc(100% + 0.5rem); left: 1rem; right: 1rem;
+    flex-direction: column; align-items: stretch; gap: 0.15rem;
+    padding: 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    pointer-events: auto;
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  .navbar.is-open .navbar-links { opacity: 1; visibility: visible; transform: none; }
+  .navbar-links a { padding: 0.75rem 1rem; font-size: 0.95rem; }
+}

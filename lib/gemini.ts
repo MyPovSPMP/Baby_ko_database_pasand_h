@@ -140,7 +140,7 @@ function classifyError(err: unknown): GeminiError {
   return new GeminiError("unknown", "Something went wrong talking to the AI. Please try again.");
 }
 
-const ANALYZE_SYSTEM_INSTRUCTION = `You are a careful, friendly teacher. Transcribe the page exactly as written, without fixing mistakes. Detect the subject. Check the content for errors (wrong steps, formulas, facts, spelling or grammar). If the page contains questions or problems, solve them step by step. If handwriting is unclear, say so in 'notes' instead of guessing. Use LaTeX for math. Return ONLY JSON.`;
+const ANALYZE_SYSTEM_INSTRUCTION = `You are a careful, friendly teacher. Transcribe the page exactly as written, without fixing mistakes. Detect the subject. Check the content for errors (wrong steps, formulas, facts, spelling or grammar). If the page contains questions or problems, solve them step by step. If handwriting is unclear, say so in 'notes' instead of guessing. Use LaTeX for math. Never use em dashes or en dashes. Use commas, periods or colons instead. Return ONLY JSON.`;
 
 const ANALYZE_RESPONSE_SCHEMA = {
   type: "object",
@@ -176,6 +176,31 @@ const ANALYZE_RESPONSE_SCHEMA = {
   },
   required: ["subject", "transcription", "summary", "errors", "solutions", "notes"],
 };
+
+// The system instruction tells the model not to use em/en dashes, but models don't always
+// comply, so this is a backstop before any AI text reaches the UI.
+function stripDashes(text: string): string {
+  return text.replace(/\s*[—]\s*/g, ", ").replace(/[–]/g, "-");
+}
+
+function sanitizeAnalysisResult(result: AnalysisResult): AnalysisResult {
+  return {
+    subject: stripDashes(result.subject),
+    transcription: stripDashes(result.transcription),
+    summary: stripDashes(result.summary),
+    errors: result.errors.map((e) => ({
+      location: stripDashes(e.location),
+      issue: stripDashes(e.issue),
+      correction: stripDashes(e.correction),
+    })),
+    solutions: result.solutions.map((s) => ({
+      question: stripDashes(s.question),
+      steps: s.steps.map(stripDashes),
+      answer: stripDashes(s.answer),
+    })),
+    notes: stripDashes(result.notes),
+  };
+}
 
 function parseAnalysisResult(text: string): AnalysisResult {
   let parsed: unknown;
@@ -229,13 +254,13 @@ export async function analyzeImage(
     if (!text) {
       throw new GeminiError("parse", "The AI returned an empty response.");
     }
-    return parseAnalysisResult(text);
+    return sanitizeAnalysisResult(parseAnalysisResult(text));
   } catch (err) {
     throw classifyError(err);
   }
 }
 
-const DOUBT_SYSTEM_INSTRUCTION = `You are a careful, friendly teacher helping a student with a follow-up question about a page you already analyzed. Use the page's transcription and your prior analysis as context. Keep answers short and clear. Use LaTeX for math. Reply in plain text (not JSON).`;
+const DOUBT_SYSTEM_INSTRUCTION = `You are a careful, friendly teacher helping a student with a follow-up question about a page you already analyzed. Use the page's transcription and your prior analysis as context. Keep answers short and clear. Use LaTeX for math. Never use em dashes or en dashes. Use commas, periods or colons instead. Reply in plain text (not JSON).`;
 
 export async function askDoubt(
   pageContext: AnalysisResult,
@@ -262,7 +287,7 @@ export async function askDoubt(
     if (!text) {
       throw new GeminiError("parse", "The AI returned an empty response.");
     }
-    return text;
+    return stripDashes(text);
   } catch (err) {
     throw classifyError(err);
   }

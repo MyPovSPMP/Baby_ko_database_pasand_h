@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored vanilla-JS copied verbatim from the teammate's app; not ours
+    // to restyle or clean up.
+    "public/legacy/**",
   ]),
 ]);
 
