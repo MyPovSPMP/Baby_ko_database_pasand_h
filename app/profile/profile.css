@@ -1,0 +1,147 @@
+/* profile.css - Profile page (owner: Person 4)
+   Uses variables from global.css when available, with safe fallbacks. */
+
+:root {
+  --pf-text: var(--text, #1e2140);
+  --pf-muted: var(--text-muted, #666b8a);
+  --pf-card: var(--card-bg, rgba(255, 255, 255, 0.65));
+  --pf-border: var(--card-border, rgba(255, 255, 255, 0.5));
+  --pf-accent1: var(--accent, #4f6bff);
+  --pf-accent2: var(--accent-2, #9b5cff);
+  --pf-bg: var(--bg, linear-gradient(135deg, #e8ecff, #f3e8ff));
+}
+
+[data-theme="dark"],
+body.dark,
+body.dark-mode {
+  --pf-text: var(--text, #eceeff);
+  --pf-muted: var(--text-muted, #a3a8cc);
+  --pf-card: var(--card-bg, rgba(30, 33, 64, 0.6));
+  --pf-border: var(--card-border, rgba(255, 255, 255, 0.12));
+  --pf-bg: var(--bg, linear-gradient(135deg, #0f1129, #1d1340));
+}
+
+.profile {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+  color: var(--pf-text);
+}
+
+.glass {
+  background: var(--pf-card);
+  border: 1px solid var(--pf-border);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Header */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  flex-wrap: wrap;
+}
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 2rem;
+  background: linear-gradient(135deg, var(--pf-accent1), var(--pf-accent2));
+}
+.profile-id { flex: 1; min-width: 150px; }
+.profile-id h1 { margin: 0; font-size: 1.5rem; word-break: break-word; }
+.profile-id p { margin: 0.15rem 0 0; color: var(--pf-muted); font-weight: 600; }
+
+.name-form { display: flex; gap: 0.5rem; }
+.name-form input {
+  padding: 0.55rem 0.8rem; border-radius: 10px; min-width: 0;
+  border: 1px solid var(--pf-border); background: transparent; color: var(--pf-text);
+}
+.name-form button {
+  padding: 0.55rem 1rem; border: 0; border-radius: 10px; cursor: pointer;
+  color: #fff; font-weight: 600;
+  background: linear-gradient(135deg, var(--pf-accent1), var(--pf-accent2));
+}
+.name-form button:hover { filter: brightness(1.1); }
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.stat {
+  padding: 1.1rem 0.75rem;
+  text-align: center;
+  display: flex; flex-direction: column; gap: 0.25rem; align-items: center;
+  transition: transform 0.2s ease;
+}
+.stat:hover { transform: translateY(-4px); }
+.stat-icon { font-size: 1.5rem; }
+.stat strong { font-size: 2rem; line-height: 1.1; }
+.stat small { color: var(--pf-muted); }
+
+/* Level progress */
+.level-card, .badges-card { padding: 1.25rem; }
+.level-row {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem;
+}
+.level-row h2 { margin: 0; font-size: 1.15rem; }
+.level-row span { color: var(--pf-muted); font-size: 0.9rem; }
+
+.xp-bar {
+  height: 16px; border-radius: 999px; overflow: hidden;
+  background: rgba(127, 127, 160, 0.25);
+}
+.xp-bar-fill {
+  height: 100%; width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pf-accent1), var(--pf-accent2));
+  transition: width 0.6s ease;
+}
+
+/* Badges */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.9rem;
+}
+.badge {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 0.25rem; padding: 1rem 0.6rem; border-radius: 14px;
+  border: 1px solid var(--pf-border);
+}
+.badge-icon { font-size: 2rem; }
+.badge small { color: var(--pf-muted); font-size: 0.75rem; }
+.badge.unlocked {
+  background: linear-gradient(135deg, rgba(79, 107, 255, 0.18), rgba(155, 92, 255, 0.18));
+  border-color: var(--pf-accent1);
+}
+.badge.locked { opacity: 0.5; filter: grayscale(1); }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .name-form { width: 100%; }
+  .name-form input { flex: 1; }
+}
+@media (max-width: 380px) {
+  .stats { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-bar-fill, .stat { transition: none; }
+}
+
+.profile {
+  padding-top: clamp(6rem, 10vw, 7.5rem);
+}

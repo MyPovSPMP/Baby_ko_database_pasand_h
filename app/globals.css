@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Unified design system (merged from the teammate's Kanso
+   base.css/global.css and the StudyLens Figma tokens).
+   Dark is the default; [data-theme="light"] overrides it.
+   ============================================================ */
+:root {
+  --background: #07070f;
+  --foreground: #f4f4fb;
+
+  --bg: #07070f;
+  --bg-soft: #0d0d1a;
+  --surface: #14141f;
+  --surface-2: #1b1b29;
+  --border: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #f4f4fb;
+  --text-muted: #9a9ab2;
+  --muted: #9a9ab2;
+  --accent: #8b74ff;
+  --accent-strong: #a290ff;
+  --accent-ink: #12102a;
+  --teal: #3fe0bd;
+  --amber: #f2b84b;
+  --silver: #aab3c8;
+  --bronze: #d98a52;
+  --glow-1: rgba(80, 60, 220, 0.4);
+  --glow-2: rgba(30, 190, 150, 0.28);
+  --glow-3: rgba(170, 70, 200, 0.32);
+  --glow-violet: var(--glow-1);
+  --glow-teal: var(--glow-2);
+  --glow-magenta: var(--glow-3);
+  --nav-bg: rgba(20, 20, 32, 0.7);
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  --radius: 18px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --maxw: 1120px;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+
+  /* Stable alias to the current accent, safe to reference from components
+     (like the timer) that redefine their own local --accent and would
+     otherwise create a circular var() reference. */
+  --site-accent: var(--accent);
+  --site-accent-strong: var(--accent-strong);
+
+  /* StudyLens design tokens, now aliased to the unified palette above so the
+     StudyLens UI matches the rest of the site without touching its logic. */
+  --sl-bg: var(--bg);
+  --sl-surface: var(--surface);
+  --sl-surface-muted: var(--surface-2);
+  --sl-primary: var(--accent);
+  --sl-primary-contrast: #ffffff;
+  --sl-text: var(--text);
+  --sl-text-muted: var(--text-muted);
+  --sl-success: #5cc9ad;
+  --sl-error: #f2667a;
+  --sl-border: var(--border);
+  --sl-radius: var(--radius-lg);
+}
+
+:root[data-theme="light"] {
+  --background: #f6f6fb;
+  --foreground: #15152b;
+
+  --bg: #f6f6fb;
+  --bg-soft: #ececf5;
+  --surface: #ffffff;
+  --surface-2: #f1f1f9;
+  --border: rgba(28, 28, 60, 0.12);
+  --line: rgba(28, 28, 60, 0.12);
+  --text: #15152b;
+  --text-muted: #5d5d78;
+  --muted: #5d5d78;
+  --accent: #6d52e8;
+  --accent-strong: #5a3fd6;
+  --accent-ink: #ffffff;
+  --teal: #0f9d82;
+  --amber: #c98a12;
+  --silver: #7d879e;
+  --bronze: #b4622a;
+  --glow-1: rgba(109, 82, 232, 0.22);
+  --glow-2: rgba(15, 157, 130, 0.18);
+  --glow-3: rgba(192, 90, 200, 0.16);
+  --glow-violet: var(--glow-1);
+  --glow-teal: var(--glow-2);
+  --glow-magenta: var(--glow-3);
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --shadow: 0 20px 50px -24px rgba(40, 30, 110, 0.35);
+  color-scheme: light;
+
+  --sl-success: #008d71;
+  --sl-error: #dc3b55;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-sl-bg: var(--sl-bg);
+  --color-sl-surface: var(--sl-surface);
+  --color-sl-surface-muted: var(--sl-surface-muted);
+  --color-sl-primary: var(--sl-primary);
+  --color-sl-primary-contrast: var(--sl-primary-contrast);
+  --color-sl-text: var(--sl-text);
+  --color-sl-text-muted: var(--sl-text-muted);
+  --color-sl-success: var(--sl-success);
+  --color-sl-error: var(--sl-error);
+  --color-sl-border: var(--sl-border);
+  --radius-sl: var(--sl-radius);
+  --font-sl-sans: var(--font-jakarta);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--maxw));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 200;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 0.6rem 1rem; border-radius: var(--radius-sm);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600; font-size: 0.95rem; line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-strong); }
+.btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); }
+
+/* Ambient background glow, shown behind every page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 420px at 0% 0%, var(--glow-violet), transparent 70%),
+    radial-gradient(520px 420px at 25% 45%, var(--glow-teal), transparent 70%),
+    radial-gradient(480px 520px at 100% 30%, var(--glow-magenta), transparent 70%);
+}
+
+/* ---------- Shared page layout (Dashboard / Leaderboard) ---------- */
+.page {
+  position: relative; z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(6rem, 10vw, 8rem) clamp(1rem, 4vw, 2rem) 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.page.narrow { max-width: 760px; }
+.eyebrow {
+  margin: 0 0 0.75rem; color: var(--teal); font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.page-title .accent { color: var(--accent); }
+.lead { margin: 0.75rem 0 0.5rem; color: var(--muted); max-width: 46ch; }
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.card::after {
+  content: "";
+  position: absolute;
+  right: -34px; bottom: -34px;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.cta-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.cta-band .eyebrow { margin-bottom: 0.25rem; color: var(--accent); }
+.cta-band h2 { margin: 0; font-family: var(--font-display); font-size: 1.4rem; letter-spacing: -0.02em; }
+
+@media (max-width: 640px) {
+  .page { padding-top: 7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
