@@ -1,169 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2eee5" />
-    <meta
-      name="description"
-      content="A calm, beautifully designed Pomodoro timer for focused work."
-    />
-    <title>Pomodoro timer - Focus session</title>
-    <link rel="stylesheet" href="timer.css" />
-  </head>
-  <body class="pomodoro-page">
-    <main class="pomodoro-timer" data-session="focus" data-state="idle">
-      <section class="pomodoro-timer__panel" aria-labelledby="timer-heading">
-        <header class="pomodoro-timer__header">
-          <a class="pomodoro-timer__brand" href="/" aria-label="Stilltime home">
-            <span class="pomodoro-timer__brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" role="img">
-                <circle cx="12" cy="13" r="7.5"></circle>
-                <path d="M12 9v4.5l3 1.75M9.5 2.75h5M12 2.75v2.5"></path>
-              </svg>
-            </span>
-            <span>
-              <strong>Stilltime</strong>
-              <small>Focus with intention</small>
-            </span>
-          </a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomodoro timer - Focus session</title>
+  <link rel="stylesheet" href="css/timer.css">
+  <script src="js/timer.js" defer></script>
+</head>
+<body class="pomodoro-page">
+  <main>
+    <!-- Integration: this <section> is the whole module. Drop it into any page. -->
+    <section class="pomodoro-timer" data-session="focus" data-state="idle" data-notice="false" aria-labelledby="pomodoro-heading">
+      <div class="pomodoro-timer__panel">
 
-          <div class="pomodoro-timer__mode" aria-label="Current timer mode">
-            <span class="pomodoro-timer__mode-dot" aria-hidden="true"></span>
-            <span data-pomodoro="status">Focus session</span>
-          </div>
+        <header class="pomodoro-timer__header">
+          <p class="pomodoro-timer__eyebrow">Focus tool</p>
+          <h1 class="pomodoro-timer__headline" id="pomodoro-heading">
+            <span data-pomodoro="headline-lead">Make space for</span>
+            <em class="pomodoro-timer__headline-accent" data-pomodoro="headline-accent">deep work.</em>
+          </h1>
         </header>
 
-        <div class="pomodoro-timer__content">
-          <p class="pomodoro-timer__eyebrow">One task. One session.</p>
-          <h1 id="timer-heading">Make space for<br /><em>deep work.</em></h1>
-
-          <div class="pomodoro-timer__dial">
-            <svg
-              class="pomodoro-timer__ring"
-              viewBox="0 0 340 340"
-              aria-hidden="true"
-            >
-              <circle class="pomodoro-timer__track" cx="170" cy="170" r="152"></circle>
-              <circle
-                class="pomodoro-timer__progress"
-                data-pomodoro="progress"
-                cx="170"
-                cy="170"
-                r="152"
-                pathLength="100"
-                stroke-dasharray="0 100"
-                transform="rotate(-90 170 170)"
-              ></circle>
-              <g data-pomodoro="ticks"></g>
-            </svg>
-
-            <div class="pomodoro-timer__dial-content">
-              <span class="pomodoro-timer__dial-label">Focus</span>
-              <p class="pomodoro-timer__time" aria-label="25 minutes remaining">
-                <span class="pomodoro-timer__digit" data-pomodoro="digit">2</span>
-                <span class="pomodoro-timer__digit" data-pomodoro="digit">5</span>
-                <span class="pomodoro-timer__colon" aria-hidden="true">:</span>
-                <span class="pomodoro-timer__digit" data-pomodoro="digit">0</span>
-                <span class="pomodoro-timer__digit" data-pomodoro="digit">0</span>
-              </p>
-              <span class="pomodoro-timer__dial-caption">minutes remaining</span>
+        <div class="pomodoro-timer__dial" data-pomodoro="dial">
+          <div class="pomodoro-timer__face" aria-hidden="true"></div>
+          <svg class="pomodoro-timer__ring" viewBox="0 0 340 340" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="pomodoro-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" class="pomodoro-timer__stop-a"></stop>
+                <stop offset="1" class="pomodoro-timer__stop-b"></stop>
+              </linearGradient>
+            </defs>
+            <g data-pomodoro="ticks"></g>
+            <circle class="pomodoro-timer__track" cx="170" cy="170" r="140"></circle>
+            <circle class="pomodoro-timer__progress" data-pomodoro="progress"
+                    cx="170" cy="170" r="140" pathLength="100"
+                    stroke="url(#pomodoro-gradient)" stroke-dasharray="0 100" visibility="hidden"
+                    transform="rotate(-90 170 170)"></circle>
+          </svg>
+          <div class="pomodoro-timer__readout">
+            <p class="pomodoro-timer__status" data-pomodoro="status">Focus session</p>
+            <div class="pomodoro-timer__time" role="timer" aria-live="off" aria-label="Time remaining">
+              <span class="pomodoro-timer__digit" data-pomodoro="digit">2</span><span
+                    class="pomodoro-timer__digit" data-pomodoro="digit">5</span><span
+                    class="pomodoro-timer__colon" aria-hidden="true">:</span><span
+                    class="pomodoro-timer__digit" data-pomodoro="digit">0</span><span
+                    class="pomodoro-timer__digit" data-pomodoro="digit">0</span>
             </div>
+            <p class="pomodoro-timer__caption" data-pomodoro="caption">Ready to begin</p>
           </div>
+        </div>
 
+        <!-- Description and completion notice share one cell, so the layout never shifts -->
+        <div class="pomodoro-timer__messages">
           <p class="pomodoro-timer__description" data-pomodoro="description">
-            Twenty-five minutes on a single task. Press Start when you are ready.
+            25 minutes on a single task. Press Start when you are ready.
           </p>
+          <div class="pomodoro-timer__notice" role="status" aria-live="polite">
+            <p class="pomodoro-timer__notice-title" data-pomodoro="notice-title"></p>
+            <p class="pomodoro-timer__notice-body" data-pomodoro="notice-body"></p>
+          </div>
+        </div>
 
-          <div class="pomodoro-timer__duration" data-pomodoro="duration-control">
-            <label for="focus-duration">
-              <span>Focus length</span>
-              <small>Set your own pace</small>
-            </label>
-            <div class="pomodoro-timer__stepper">
-              <button
-                type="button"
-                data-pomodoro="duration-decrease"
-                aria-label="Decrease focus length by 1 minute"
-              >
-                &minus;
-              </button>
-              <span class="pomodoro-timer__duration-value">
-                <input
-                  id="focus-duration"
-                  type="number"
-                  min="1"
-                  max="90"
-                  step="1"
-                  value="25"
-                  inputmode="numeric"
-                  data-pomodoro="duration"
-                  aria-label="Focus length in minutes"
-                />
-                <span>min</span>
-              </span>
-              <button
-                type="button"
-                data-pomodoro="duration-increase"
-                aria-label="Increase focus length by 1 minute"
-              >
-                &plus;
-              </button>
+        <div class="pomodoro-timer__length">
+          <div class="pomodoro-timer__length-row">
+            <div class="pomodoro-timer__length-text">
+              <label class="pomodoro-timer__length-label" for="pomodoro-length-input">Focus length</label>
+              <p class="pomodoro-timer__length-hint" id="pomodoro-length-hint">Set your own pace<span
+                 class="pomodoro-timer__sr-only">, from 1 to 180 minutes. Changeable before a session starts or after a reset.</span></p>
+            </div>
+            <div class="pomodoro-timer__stepper" role="group" aria-label="Focus length in minutes">
+              <button type="button" class="pomodoro-timer__step" data-pomodoro="decrease"
+                      aria-label="Decrease focus length by one minute">&minus;</button>
+              <input class="pomodoro-timer__length-input" id="pomodoro-length-input" data-pomodoro="length-input"
+                     type="number" inputmode="numeric" min="1" max="180" step="1" value="25"
+                     aria-describedby="pomodoro-length-hint">
+              <span class="pomodoro-timer__length-unit" aria-hidden="true">min</span>
+              <button type="button" class="pomodoro-timer__step" data-pomodoro="increase"
+                      aria-label="Increase focus length by one minute">+</button>
             </div>
           </div>
-
-          <div class="pomodoro-timer__controls" aria-label="Timer controls">
-            <button
-              class="pomodoro-timer__button pomodoro-timer__button--primary"
-              type="button"
-              data-pomodoro="start"
-            >
-              Start
-            </button>
-            <button
-              class="pomodoro-timer__button pomodoro-timer__button--secondary"
-              type="button"
-              data-pomodoro="pause"
-              disabled
-            >
-              Pause
-            </button>
-            <button
-              class="pomodoro-timer__button pomodoro-timer__button--ghost"
-              type="button"
-              data-pomodoro="reset"
-              disabled
-            >
-              Reset
-            </button>
+          <div class="pomodoro-timer__presets" role="group" aria-label="Quick focus lengths">
+            <button type="button" class="pomodoro-timer__preset" data-pomodoro="preset" data-minutes="15" aria-pressed="false">15 min</button>
+            <button type="button" class="pomodoro-timer__preset" data-pomodoro="preset" data-minutes="25" aria-pressed="true">25 min</button>
+            <button type="button" class="pomodoro-timer__preset" data-pomodoro="preset" data-minutes="45" aria-pressed="false">45 min</button>
+            <button type="button" class="pomodoro-timer__preset" data-pomodoro="preset" data-minutes="60" aria-pressed="false">60 min</button>
           </div>
+        </div>
 
-          <aside
-            class="pomodoro-timer__notice"
-            data-pomodoro="notice"
-            data-visible="false"
-            aria-live="polite"
-          >
-            <span class="pomodoro-timer__notice-mark" aria-hidden="true"></span>
-            <div>
-              <p class="pomodoro-timer__notice-title" data-pomodoro="notice-title"></p>
-              <p class="pomodoro-timer__notice-body" data-pomodoro="notice-body"></p>
-            </div>
-          </aside>
+        <div class="pomodoro-timer__controls" role="group" aria-label="Timer controls">
+          <button type="button" class="pomodoro-timer__button pomodoro-timer__button--primary" data-pomodoro="start">Start</button>
+          <button type="button" class="pomodoro-timer__button pomodoro-timer__button--soft" data-pomodoro="pause" disabled>Pause</button>
+          <button type="button" class="pomodoro-timer__button pomodoro-timer__button--soft" data-pomodoro="reset" disabled>Reset</button>
         </div>
 
         <footer class="pomodoro-timer__footer">
-          <div>
-            <span class="pomodoro-timer__tally-label">Today’s rhythm</span>
-            <p>Completed focus sessions</p>
+          <div class="pomodoro-timer__tally">
+            <p class="pomodoro-timer__tally-label" id="pomodoro-tally-label">Focus sessions completed</p>
+            <p class="pomodoro-timer__pips" aria-hidden="true">
+              <span class="pomodoro-timer__pip" data-pomodoro="pip"></span><span
+                    class="pomodoro-timer__pip" data-pomodoro="pip"></span><span
+                    class="pomodoro-timer__pip" data-pomodoro="pip"></span><span
+                    class="pomodoro-timer__pip" data-pomodoro="pip"></span>
+            </p>
           </div>
-          <p class="pomodoro-timer__tally-count" data-pomodoro="count">0</p>
+          <p class="pomodoro-timer__tally-count" data-pomodoro="count" aria-labelledby="pomodoro-tally-label">0</p>
         </footer>
 
-        <p class="pomodoro-timer__sr-only" data-pomodoro="announcer" aria-live="assertive"></p>
-      </section>
-    </main>
-
-    <script src="timer.js"></script>
-  </body>
+        <p class="pomodoro-timer__sr-only" data-pomodoro="announcer" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</body>
 </html>
