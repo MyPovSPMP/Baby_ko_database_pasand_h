@@ -3,17 +3,55 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* StudyLens design tokens, sampled from design/*.png (Figma export). Scoped
+     with an sl- prefix so they don't collide with the rest of the app. */
+  --sl-bg: #f8f9fe;
+  --sl-surface: #ffffff;
+  --sl-surface-muted: #f2f3fa;
+  --sl-primary: #5b4ee5;
+  --sl-primary-contrast: #ffffff;
+  --sl-text: #151933;
+  --sl-text-muted: #6b7280;
+  --sl-success: #008d71;
+  --sl-error: #dc3b55;
+  --sl-border: #e5e7f0;
+  --sl-radius: 20px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-sl-bg: var(--sl-bg);
+  --color-sl-surface: var(--sl-surface);
+  --color-sl-surface-muted: var(--sl-surface-muted);
+  --color-sl-primary: var(--sl-primary);
+  --color-sl-primary-contrast: var(--sl-primary-contrast);
+  --color-sl-text: var(--sl-text);
+  --color-sl-text-muted: var(--sl-text-muted);
+  --color-sl-success: var(--sl-success);
+  --color-sl-error: var(--sl-error);
+  --color-sl-border: var(--sl-border);
+  --radius-sl: var(--sl-radius);
+  --font-sl-sans: var(--font-jakarta);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+    --sl-bg: #1e1e1e;
+    --sl-surface: #1a1c25;
+    --sl-surface-muted: #24262f;
+    --sl-primary: #8b7cff;
+    --sl-primary-contrast: #ffffff;
+    --sl-text: #eef0fb;
+    --sl-text-muted: #9ca3b8;
+    --sl-success: #5cc9ad;
+    --sl-error: #f2667a;
+    --sl-border: #2e303c;
   }
 }
 

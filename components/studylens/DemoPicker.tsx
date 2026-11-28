@@ -18,10 +18,12 @@ export default function DemoPicker({ onPick }: DemoPickerProps) {
           key={sample.id}
           type="button"
           onClick={() => onPick(sample.id)}
-          className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-left transition-colors hover:border-indigo-400 hover:bg-indigo-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+          className="flex items-center gap-3 rounded-sl border border-sl-border bg-sl-surface px-5 py-4 text-left transition-colors hover:border-sl-primary hover:bg-sl-surface-muted"
         >
-          <span className="text-2xl">{SAMPLE_ICONS[sample.id] ?? "📄"}</span>
-          <span className="font-medium text-zinc-800 dark:text-zinc-200">{sample.label}</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sl-primary/10 text-xl">
+            {SAMPLE_ICONS[sample.id] ?? "📄"}
+          </span>
+          <span className="font-medium text-sl-text">{sample.label}</span>
         </button>
       ))}
     </div>

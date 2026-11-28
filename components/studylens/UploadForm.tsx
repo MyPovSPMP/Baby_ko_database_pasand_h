@@ -47,7 +47,7 @@ export default function UploadForm({ onAnalyze, loading }: UploadFormProps) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="group relative w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-200 shadow-sm dark:border-zinc-800"
+          className="group relative w-full max-w-sm overflow-hidden rounded-sl border border-sl-border shadow-sm"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -63,13 +63,13 @@ export default function UploadForm({ onAnalyze, loading }: UploadFormProps) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="flex w-full max-w-sm flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-zinc-300 bg-white px-6 py-14 text-center transition-colors hover:border-indigo-400 dark:border-zinc-700 dark:bg-zinc-900"
+          className="flex w-full max-w-sm flex-col items-center gap-3 rounded-sl border-2 border-dashed border-sl-border bg-sl-surface px-6 py-14 text-center transition-colors hover:border-sl-primary"
         >
           <span className="text-4xl">📷</span>
-          <span className="font-medium text-zinc-700 dark:text-zinc-300">
+          <span className="font-medium text-sl-text">
             Tap to take or upload a photo
           </span>
-          <span className="text-sm text-zinc-500 dark:text-zinc-500">
+          <span className="text-sm text-sl-text-muted">
             Any notebook or textbook page
           </span>
         </button>
@@ -79,7 +79,7 @@ export default function UploadForm({ onAnalyze, loading }: UploadFormProps) {
         type="button"
         disabled={!resizedFile || preparing || loading}
         onClick={handleSubmit}
-        className="flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-indigo-600 px-8 py-3 text-base font-semibold text-white shadow-lg shadow-indigo-600/30 transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:shadow-none dark:disabled:bg-zinc-700"
+        className="flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-sl-primary px-8 py-3 text-base font-semibold text-sl-primary-contrast shadow-lg shadow-sl-primary/30 transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:bg-sl-border disabled:text-sl-text-muted disabled:shadow-none"
       >
         {loading ? (
           <>

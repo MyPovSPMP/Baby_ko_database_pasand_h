@@ -36,7 +36,7 @@ export default function LatexText({ text }: { text: string }) {
       {parts.map((part, i) => {
         if (part.type === "block") {
           return (
-            <BlockMath key={i} errorColor="#dc2626">
+            <BlockMath key={i} errorColor="var(--sl-error)">
               {part.value}
             </BlockMath>
           );
@@ -44,7 +44,7 @@ export default function LatexText({ text }: { text: string }) {
         if (part.type === "inline") {
           try {
             return (
-              <InlineMath key={i} errorColor="#dc2626">
+              <InlineMath key={i} errorColor="var(--sl-error)">
                 {part.value}
               </InlineMath>
             );

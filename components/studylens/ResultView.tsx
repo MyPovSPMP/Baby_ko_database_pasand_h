@@ -11,41 +11,41 @@ export default function ResultView({ result }: { result: AnalysisResult }) {
   const [activeTab, setActiveTab] = useState<Tab>("Summary");
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-4">
+    <div className="font-sl-sans flex w-full max-w-2xl flex-col gap-4">
       <div className="flex items-center justify-between">
-        <span className="rounded-full bg-indigo-100 px-3 py-1 text-sm font-medium text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
+        <span className="rounded-full bg-sl-primary/10 px-3 py-1 text-sm font-medium text-sl-primary">
           {result.subject}
         </span>
       </div>
 
-      <div className="flex gap-1 overflow-x-auto rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900">
+      <div className="flex gap-1 overflow-x-auto rounded-sl bg-sl-surface-muted p-1">
         {TABS.map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
               activeTab === tab
-                ? "bg-white text-zinc-900 shadow dark:bg-zinc-800 dark:text-zinc-50"
-                : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                ? "bg-sl-surface text-sl-text shadow"
+                : "text-sl-text-muted hover:text-sl-text"
             }`}
           >
             {tab}
             {tab === "Errors" && result.errors.length > 0 && (
-              <span className="ml-1 text-red-500">({result.errors.length})</span>
+              <span className="ml-1 text-sl-error">({result.errors.length})</span>
             )}
             {tab === "Solutions" && result.solutions.length > 0 && (
-              <span className="ml-1 text-indigo-500">({result.solutions.length})</span>
+              <span className="ml-1 text-sl-primary">({result.solutions.length})</span>
             )}
           </button>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="rounded-sl border border-sl-border bg-sl-surface p-5">
         {activeTab === "Summary" && (
-          <div className="space-y-3 text-zinc-800 dark:text-zinc-200">
+          <div className="space-y-3 text-sl-text">
             <LatexText text={result.summary} />
             {result.notes && (
-              <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-400">
+              <p className="rounded-xl bg-sl-surface-muted p-3 text-sm text-sl-text-muted">
                 {result.notes}
               </p>
             )}
@@ -53,7 +53,7 @@ export default function ResultView({ result }: { result: AnalysisResult }) {
         )}
 
         {activeTab === "What I read" && (
-          <div className="text-zinc-800 dark:text-zinc-200">
+          <div className="text-sl-text">
             <LatexText text={result.transcription} />
           </div>
         )}
@@ -61,22 +61,22 @@ export default function ResultView({ result }: { result: AnalysisResult }) {
         {activeTab === "Errors" && (
           <div className="flex flex-col gap-3">
             {result.errors.length === 0 ? (
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="text-sm text-sl-text-muted">
                 No errors found. Nice work!
               </p>
             ) : (
               result.errors.map((err, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800"
+                  className="rounded-xl border border-sl-border p-3"
                 >
-                  <p className="text-xs font-medium text-zinc-500 dark:text-zinc-500">
+                  <p className="text-xs font-medium text-sl-text-muted">
                     {err.location}
                   </p>
-                  <p className="mt-1 text-red-600 dark:text-red-400">
+                  <p className="mt-1 text-sl-error">
                     <LatexText text={err.issue} />
                   </p>
-                  <p className="mt-1 text-green-600 dark:text-green-400">
+                  <p className="mt-1 text-sl-success">
                     <LatexText text={err.correction} />
                   </p>
                 </div>
@@ -88,26 +88,26 @@ export default function ResultView({ result }: { result: AnalysisResult }) {
         {activeTab === "Solutions" && (
           <div className="flex flex-col gap-4">
             {result.solutions.length === 0 ? (
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="text-sm text-sl-text-muted">
                 No questions to solve on this page.
               </p>
             ) : (
               result.solutions.map((sol, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800"
+                  className="rounded-xl border border-sl-border p-3"
                 >
-                  <p className="font-medium text-zinc-900 dark:text-zinc-100">
+                  <p className="font-medium text-sl-text">
                     <LatexText text={sol.question} />
                   </p>
-                  <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
+                  <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-sl-text-muted">
                     {sol.steps.map((step, j) => (
                       <li key={j}>
                         <LatexText text={step} />
                       </li>
                     ))}
                   </ol>
-                  <p className="mt-2 font-semibold text-indigo-700 dark:text-indigo-400">
+                  <p className="mt-2 font-semibold text-sl-primary">
                     <LatexText text={sol.answer} />
                   </p>
                 </div>
@@ -117,7 +117,7 @@ export default function ResultView({ result }: { result: AnalysisResult }) {
         )}
       </div>
 
-      <p className="text-center text-xs text-zinc-400 dark:text-zinc-600">
+      <p className="text-center text-xs text-sl-text-muted">
         AI can make mistakes, please verify.
       </p>
     </div>
