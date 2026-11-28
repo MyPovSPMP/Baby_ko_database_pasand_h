@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | StudentHub</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <!-- Navbar is injected by js/navbar.js (Person 1) -->
+  <div id="navbar"></div>
+
+  <main class="profile">
+    <header class="profile-header glass">
+      <div class="avatar" aria-hidden="true">🎓</div>
+      <div class="profile-id">
+        <h1 id="username-display">Student</h1>
+        <p id="level-label">Level 1</p>
+      </div>
+      <form id="username-form" class="name-form">
+        <label for="username-input" class="sr-only">Change display name</label>
+        <input id="username-input" type="text" maxlength="20" placeholder="Change name">
+        <button type="submit">Save</button>
+      </form>
+    </header>
+
+    <section class="stats" aria-label="Your stats">
+      <div class="stat glass"><span class="stat-icon">🔥</span><strong id="stat-streak">0</strong><small>Current streak (days)</small></div>
+      <div class="stat glass"><span class="stat-icon">🏆</span><strong id="stat-best">0</strong><small>Best streak</small></div>
+      <div class="stat glass"><span class="stat-icon">⭐</span><strong id="stat-xp">0</strong><small>Total XP</small></div>
+      <div class="stat glass"><span class="stat-icon">🚀</span><strong id="stat-level">1</strong><small>Level</small></div>
+    </section>
+
+    <section class="level-card glass" aria-label="Level progress">
+      <div class="level-row">
+        <h2>Level progress</h2>
+        <span id="xp-progress-text">0 / 100 XP</span>
+      </div>
+      <div id="xp-bar" class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="xp-bar-fill" class="xp-bar-fill"></div>
+      </div>
+    </section>
+
+    <section class="badges-card glass" aria-label="Achievement badges">
+      <div class="level-row">
+        <h2>Achievement badges</h2>
+        <span id="badge-count">0 / 0 unlocked</span>
+      </div>
+      <div id="badge-grid" class="badge-grid"></div>
+    </section>
+  </main>
+
+  <!-- Load order matters: storage -> xp -> streak -->
+  <script src="js/storage.js"></script>
+  <script src="js/xp.js"></script>
+  <script src="js/streak.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    StudentHubXP.initProfileEvents();
+    StudentHubXP.renderProfile();
+  </script>
+</body>
+</html>
