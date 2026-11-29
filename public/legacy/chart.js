@@ -7,8 +7,11 @@
 (function () {
   'use strict';
 
-  var KEYS = { tasks: 'tasks', xp: 'xp', streak: 'streak', pomodoro: 'pomodoroCount' };
-  var XP_PER_LEVEL = 500;
+  // xp.js and streak.js (owner: Person 4) store XP and streak under "sh_"-
+  // prefixed keys; tasks.js/storage.js and timer.js predate that convention
+  // and use plain keys. Read each from where it's actually written.
+  var KEYS = { tasks: 'tasks', xp: 'sh_xp', streak: 'sh_streak', pomodoro: 'pomodoroCount' };
+  var XP_PER_LEVEL = 100; // must match xp.js's levelling (floor(xp / 100) + 1)
   var charts = {};
 
   /* ---------- Storage ---------- */
@@ -26,6 +29,12 @@
     tasks: function () {
       var list = this.read(KEYS.tasks, []);
       return Array.isArray(list) ? list : [];
+    },
+    // streak.js stores { current, best, lastVisit }, not a bare number.
+    streakCurrent: function () {
+      var raw = this.read(KEYS.streak, null);
+      var n = Number(raw && typeof raw === 'object' ? raw.current : raw);
+      return Number.isFinite(n) && n > 0 ? n : 0;
     }
   };
 
@@ -68,7 +77,7 @@
       done: done,
       pending: tasks.length - done,
       xp: Store.number(KEYS.xp),
-      streak: Store.number(KEYS.streak),
+      streak: Store.streakCurrent(),
       pomodoro: Store.number(KEYS.pomodoro),
       week: lastSevenDays(tasks)
     };
