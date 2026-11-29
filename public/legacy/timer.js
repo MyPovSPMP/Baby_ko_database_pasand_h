@@ -410,6 +410,9 @@
       if (finished === 'focus') {
         state.completed += 1;
         storage.writeCount(state.completed);
+        if (window.addXP && window.XP_REWARDS) {
+          window.addXP(window.XP_REWARDS.POMODORO);
+        }
       }
       loadSession(SESSIONS[finished].next);
       const copy = COPY.completion[finished];

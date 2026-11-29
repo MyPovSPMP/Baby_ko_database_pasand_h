@@ -6,7 +6,7 @@ import "./tasks.css";
 
 export default function TasksPage() {
   useEffect(() => {
-    loadScriptsInOrder(["/legacy/storage.js", "/legacy/tasks.js"]).catch((err) =>
+    loadScriptsInOrder(["/legacy/storage.js", "/legacy/xp.js", "/legacy/tasks.js"]).catch((err) =>
       console.error(err)
     );
   }, []);

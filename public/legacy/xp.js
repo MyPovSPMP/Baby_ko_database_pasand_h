@@ -72,15 +72,31 @@
     };
   }
 
+  // tasks.js and timer.js predate the SH helper and read/write their own
+  // unprefixed keys ("tasks", "pomodoroCount") directly, so stats for them
+  // are read straight from localStorage instead of through `store`.
+  function readRawTasks() {
+    try {
+      const parsed = JSON.parse(global.localStorage.getItem("tasks"));
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+
+  function readRawPomodoroCount() {
+    const raw = global.localStorage.getItem("pomodoroCount");
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+
   function getStats() {
-    const tasks = store.get("tasks", []);
+    const tasks = readRawTasks();
     const streak = store.get("streak", {}) || {};
     const xp = getXP();
     return {
       xp: xp,
       level: levelFromXP(xp),
-      tasks: Array.isArray(tasks) ? tasks.filter(t => t && t.completed).length : 0,
-      pomodoros: toCount(store.get("pomodoroCount", 0)),
+      tasks: tasks.filter(t => t && t.completed).length,
+      pomodoros: readRawPomodoroCount(),
       bestStreak: Math.max(toCount(streak.best), toCount(streak.current))
     };
   }

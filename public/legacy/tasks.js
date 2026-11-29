@@ -37,6 +37,9 @@ function toggleComplete(id) {
   if (task) {
     task.completed = !task.completed;
     saveTasks(tasks);
+    if (task.completed && window.addXP && window.XP_REWARDS) {
+      window.addXP(window.XP_REWARDS.TASK);
+    }
     render();
   }
 }

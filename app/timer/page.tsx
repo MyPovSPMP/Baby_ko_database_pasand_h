@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { loadScript } from "@/components/site/loadScripts";
+import { loadScriptsInOrder } from "@/components/site/loadScripts";
 import "./timer.css";
 
 export default function TimerPage() {
   useEffect(() => {
-    loadScript("/legacy/timer.js").catch((err) => console.error(err));
+    loadScriptsInOrder(["/legacy/xp.js", "/legacy/timer.js"]).catch((err) =>
+      console.error(err)
+    );
   }, []);
 
   return (
